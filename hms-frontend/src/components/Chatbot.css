@@ -1,0 +1,57 @@
+/* Chatbot small tweaks and chat bubble styling */
+.chat-panel { width: 100%; }
+.chat-list { padding: 12px; }
+.chat-input { display:flex; gap:8px; margin-top:10px; align-items:flex-end; }
+.input-area { width:100%; padding:10px; border-radius:8px; border:1px solid rgba(15,23,42,0.06); resize:none; }
+
+/* message rows */
+.chat-row{ display:flex; margin-bottom:8px }
+.chat-row.from-user{ justify-content:flex-end }
+.chat-row.from-bot{ justify-content:flex-start }
+
+.bubble{ max-width:78%; padding:10px 12px; border-radius:12px; display:inline-block }
+.bubble.bot{ background:#ffffff; border:1px solid rgba(2,6,23,0.04); color:#0f172a }
+.bubble.user{ background:linear-gradient(90deg,#2563eb,#06b6d4); color:#fff }
+.bubble-text{ white-space:pre-wrap }
+
+/* small responsive tweaks */
+@media (max-width:600px){ .app-grid{ gap:12px } .bubble{ max-width:92% } }
+
+/* Inline doctors list inside chat */
+.chat-doctors-inline{ background: #fff; border:1px solid rgba(2,6,23,0.04); padding:10px; border-radius:10px; margin:12px 0 }
+.chat-doctors-grid{ display:flex; flex-direction:column; gap:8px; max-height:220px; overflow:auto }
+.doctor-card.small{ padding:8px; display:flex; justify-content:space-between; align-items:center }
+.doctor-card.small .doc-name{ font-size:14px }
+.slot-chip { display:flex; gap:8px; align-items:center; padding:6px 8px; border-radius:8px; background:var(--soft); border:1px solid rgba(2,6,23,0.04) }
+.slot-chip .slot-time{ font-weight:600; font-size:13px }
+
+/* recommend button small tweak */
+.chat-input .btn[title] { background:#fff; border:1px solid rgba(15,23,42,0.06); }
+
+/* Custom scrollbars for chat list and inline doctor lists */
+.chat-list, .chat-doctors-grid, .doctors-list { max-height: 60vh; overflow: auto; }
+
+/* WebKit-based browsers */
+.chat-list::-webkit-scrollbar, .chat-doctors-grid::-webkit-scrollbar, .doctors-list::-webkit-scrollbar {
+	width: 12px;
+	height: 12px;
+}
+.chat-list::-webkit-scrollbar-track, .chat-doctors-grid::-webkit-scrollbar-track, .doctors-list::-webkit-scrollbar-track {
+	background: transparent;
+	border-radius: 10px;
+}
+.chat-list::-webkit-scrollbar-thumb, .chat-doctors-grid::-webkit-scrollbar-thumb, .doctors-list::-webkit-scrollbar-thumb {
+	background: rgba(15,23,42,0.12);
+	border-radius: 10px;
+	border: 3px solid transparent; /* gives padding effect */
+	background-clip: padding-box;
+}
+.chat-list::-webkit-scrollbar-thumb:hover, .chat-doctors-grid::-webkit-scrollbar-thumb:hover, .doctors-list::-webkit-scrollbar-thumb:hover {
+	background: rgba(15,23,42,0.18);
+}
+
+/* Firefox */
+.chat-list, .chat-doctors-grid, .doctors-list {
+	scrollbar-width: thin;
+	scrollbar-color: rgba(15,23,42,0.12) transparent;
+}
